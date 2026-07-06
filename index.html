@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iMeeting — Notas de IA para cada reunión. Gratis para empezar.</title>
+    <meta name="description" content="iMeeting graba, transcribe y resume tus reuniones de Zoom, Meet, Teams y más. IA local. Sin nube. Gratis para empezar.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">iMeeting</a>
+            <div class="nav-links">
+                <a href="#features">Características</a>
+                <a href="#how-it-works">Cómo funciona</a>
+                <a href="#pricing">Planes</a>
+            </div>
+            <a href="https://github.com/hikaribrandan3-code/imeeting/releases/latest" class="nav-cta" id="nav-download-btn" target="_blank" rel="noopener">
+                Descargar gratis
+            </a>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-badge reveal">
+                <span class="badge-dot"></span>
+                IA Local &mdash; Tus datos nunca salen de tu Mac
+            </div>
+
+            <h1 class="hero-title reveal">
+                Tu reunión, resumida.<br>Al instante.
+            </h1>
+
+            <p class="hero-desc reveal">
+                iMeeting graba, transcribe y genera notas con puntos de acción de tus reuniones en Zoom, Google Meet, Teams y más. Todo desde tu Mac. Sin nube. Sin suscripciones complicadas.
+            </p>
+
+            <div class="hero-cta reveal">
+                <a href="https://github.com/hikaribrandan3-code/imeeting/releases/latest" class="btn-primary" id="hero-download-btn" target="_blank" rel="noopener">
+                    Descargar para Mac &mdash; Es gratis
+                </a>
+                <a href="#how-it-works" class="btn-ghost">Ver cómo funciona</a>
+            </div>
+
+            <p class="hero-sub reveal">Compatible con macOS 13+. Zoom, Meet, Teams, y Local.</p>
+        </div>
+
+        <!-- App window mockup -->
+        <div class="hero-mockup reveal">
+            <div class="container">
+                <div class="app-window">
+                    <div class="window-bar">
+                        <div class="window-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <span class="window-title">iMeeting &mdash; Listo para grabar</span>
+                        <div class="window-actions">
+                            <span class="win-tag">En vivo</span>
+                        </div>
+                    </div>
+                    <div class="window-body">
+                        <!-- Left: Controls -->
+                        <div class="window-sidebar">
+                            <div class="rec-section">
+                                <p class="rec-label">PLATAFORMA</p>
+                                <div class="platform-select">
+                                    <span class="platform-arrow">&#8964;</span>
+                                    <div class="platform-options">
+                                        <div class="platform-opt active">Zoom</div>
+                                        <div class="platform-opt">Google Meet</div>
+                                        <div class="platform-opt">Teams</div>
+                                        <div class="platform-opt">Local</div>
+                                        <div class="platform-opt">iMeet.ai</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="rec-btn-wrap">
+                                <button class="rec-button" id="rec-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg>
+                                    Grabar
+                                </button>
+                            </div>
+                            <div class="rec-timer" id="rec-timer">00:00:00</div>
+                            <div class="waveform" id="waveform">
+                                <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                                <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                                <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                                <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                            </div>
+                            <p class="powered-by">Powered by Whisper AI</p>
+                        </div>
+                        <!-- Right: Meeting Library -->
+                        <div class="window-main">
+                            <p class="library-label">BIBLIOTECA DE REUNIONES</p>
+                            <div class="meeting-list">
+                                <div class="meeting-item">
+                                    <div class="meeting-meta">
+                                        <span class="meeting-num">1.</span>
+                                        <div>
+                                            <div class="meeting-title-row">
+                                                <strong>Team Standup</strong>
+                                                <span class="meeting-time">Hoy 10:30 AM</span>
+                                            </div>
+                                            <p class="meeting-desc">Se discutió el roadmap del Q3...</p>
+                                        </div>
+                                    </div>
+                                    <div class="meeting-tags">
+                                        <span class="tag">5 acciones</span>
+                                        <span class="tag tag-hi">3 temas</span>
+                                    </div>
+                                </div>
+                                <div class="meeting-item">
+                                    <div class="meeting-meta">
+                                        <span class="meeting-num">2.</span>
+                                        <div>
+                                            <div class="meeting-title-row">
+                                                <strong>Revisión de Producto</strong>
+                                                <span class="meeting-time">Ayer 2:00 PM</span>
+                                            </div>
+                                            <p class="meeting-desc">Se revisaron los mockups y...</p>
+                                        </div>
+                                    </div>
+                                    <div class="meeting-tags">
+                                        <span class="tag">8 acciones</span>
+                                        <span class="tag tag-hi">Alta prioridad</span>
+                                    </div>
+                                </div>
+                                <div class="meeting-item">
+                                    <div class="meeting-meta">
+                                        <span class="meeting-num">3.</span>
+                                        <div>
+                                            <div class="meeting-title-row">
+                                                <strong>Llamada con Cliente</strong>
+                                                <span class="meeting-time">Jul 5</span>
+                                            </div>
+                                            <p class="meeting-desc">Se negociaron términos del contrato...</p>
+                                        </div>
+                                    </div>
+                                    <div class="meeting-tags">
+                                        <span class="tag">2 acciones</span>
+                                        <span class="tag tag-hi">4 temas</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STATS STRIP ===== -->
+    <div class="stats-strip">
+        <div class="container stats-inner">
+            <div class="stat-item reveal">
+                <div class="stat-num">100%</div>
+                <div class="stat-label">Offline &mdash; Sin nube</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item reveal" style="transition-delay:100ms;">
+                <div class="stat-num">&lt;30s</div>
+                <div class="stat-label">Para resumir una hora</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item reveal" style="transition-delay:200ms;">
+                <div class="stat-num">5+</div>
+                <div class="stat-label">Plataformas soportadas</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item reveal" style="transition-delay:300ms;">
+                <div class="stat-num">ES / EN</div>
+                <div class="stat-label">Español e inglés</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <p class="section-label reveal">CARACTERÍSTICAS</p>
+            <h2 class="section-title reveal">Todo lo que necesita<br>tu equipo.</h2>
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon-box">
+                        <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </div>
+                    <h3 class="feature-title">Grabación automática</h3>
+                    <p class="feature-desc">Detecta Zoom, Google Meet y Teams en tu Mac y empieza a grabar con un clic. También graba reuniones locales sin conexión.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay:100ms;">
+                    <div class="feature-icon-box">
+                        <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z" stroke="currentColor" stroke-width="1.5"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </div>
+                    <h3 class="feature-title">Transcripción en tiempo real</h3>
+                    <p class="feature-desc">Powered by Whisper AI localmente en tu Mac. Transcripción precisa en español e inglés sin enviar audio a ningún servidor.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay:200ms;">
+                    <div class="feature-icon-box">
+                        <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </div>
+                    <h3 class="feature-title">Resúmenes con IA</h3>
+                    <p class="feature-desc">iMeeting genera automáticamente un resumen ejecutivo, puntos de acción y temas clave al terminar cada reunión.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay:300ms;">
+                    <div class="feature-icon-box">
+                        <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <h3 class="feature-title">Puntos de acción</h3>
+                    <p class="feature-desc">Nunca olvides un compromiso. iMeeting identifica tareas, responsables y fechas mencionadas en la reunión y las organiza por prioridad.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay:400ms;">
+                    <div class="feature-icon-box">
+                        <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                    </div>
+                    <h3 class="feature-title">100% privado y local</h3>
+                    <p class="feature-desc">Nada sale de tu computadora. Ni audio, ni texto, ni resúmenes. Tus reuniones son tuyas. Perfectamente seguro para conversaciones confidenciales.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay:500ms;">
+                    <div class="feature-icon-box">
+                        <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </div>
+                    <h3 class="feature-title">Hecho para LATAM</h3>
+                    <p class="feature-desc">Interfaz y transcripción optimizadas para el español de América del Sur. Diseñado para equipos en Argentina, Colombia, Chile, México y más.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="hiw-section" id="how-it-works">
+        <div class="container">
+            <p class="section-label reveal">CÓMO FUNCIONA</p>
+            <h2 class="section-title reveal">Tres pasos.<br>Reunión lista.</h2>
+
+            <div class="hiw-grid">
+                <div class="hiw-steps">
+                    <div class="hiw-step reveal active-step" data-step="0">
+                        <div class="step-num">01</div>
+                        <div class="step-body">
+                            <h3>Abre iMeeting antes de tu reunión</h3>
+                            <p>Selecciona la plataforma (Zoom, Meet, Teams o Local) y presiona Grabar. iMeeting captura el audio del sistema en segundo plano.</p>
+                        </div>
+                    </div>
+                    <div class="hiw-step reveal" data-step="1" style="transition-delay:150ms;">
+                        <div class="step-num">02</div>
+                        <div class="step-body">
+                            <h3>iMeeting transcribe en vivo</h3>
+                            <p>Whisper AI corre localmente en tu Mac y convierte voz en texto en tiempo real. Sin conexión. Sin latencia. Completamente privado.</p>
+                        </div>
+                    </div>
+                    <div class="hiw-step reveal" data-step="2" style="transition-delay:300ms;">
+                        <div class="step-num">03</div>
+                        <div class="step-body">
+                            <h3>Recibe tu resumen al instante</h3>
+                            <p>Al terminar la reunión, iMeeting genera el resumen ejecutivo, los puntos de acción y los temas clave. Listo para compartir con tu equipo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animated transcript mockup -->
+                <div class="terminal-mockup reveal">
+                    <div class="terminal-bar">
+                        <div class="window-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <span class="window-title">iMeeting &mdash; Transcripción en vivo</span>
+                        <span class="live-badge">REC</span>
+                    </div>
+                    <div class="terminal-body" id="terminal-body">
+                        <div class="t-line-wrap" id="tline-0">
+                            <span class="t-speaker">Tu</span>
+                            <span class="t-text"></span><span class="t-cursor">|</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRICING ===== -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <p class="section-label reveal">PLANES</p>
+            <h2 class="section-title reveal">Gratis para empezar.<br>Pro cuando crezcas.</h2>
+
+            <div class="pricing-grid">
+                <div class="pricing-card reveal">
+                    <div class="plan-header">
+                        <h3>Gratis</h3>
+                        <div class="plan-price">$0 <span>/mes</span></div>
+                        <p class="plan-blurb">Para explorar iMeeting y tus primeras reuniones.</p>
+                    </div>
+                    <ul class="plan-features">
+                        <li>25 grabaciones por mes</li>
+                        <li>Transcripción automática</li>
+                        <li>Resúmenes con IA</li>
+                        <li>Zoom, Meet, Teams y Local</li>
+                        <li>100% local y privado</li>
+                    </ul>
+                    <a href="https://github.com/hikaribrandan3-code/imeeting/releases/latest" class="plan-btn plan-btn-outline" target="_blank" rel="noopener">Descargar gratis</a>
+                </div>
+
+                <div class="pricing-card pricing-card-pro reveal" style="transition-delay:100ms;">
+                    <div class="plan-badge">Más popular</div>
+                    <div class="plan-header">
+                        <h3>Pro</h3>
+                        <div class="plan-price">$9 <span>/mes</span></div>
+                        <p class="plan-blurb">Para equipos y profesionales sin límites.</p>
+                    </div>
+                    <ul class="plan-features">
+                        <li>Grabaciones ilimitadas</li>
+                        <li>Exportar a Notion, Slack y correo</li>
+                        <li>Historial ilimitado de reuniones</li>
+                        <li>Modelos de IA avanzados</li>
+                        <li>Todo lo del plan Gratis</li>
+                    </ul>
+                    <a href="#" class="plan-btn plan-btn-solid">Actualizar a Pro</a>
+                </div>
+
+                <div class="pricing-card reveal" style="transition-delay:200ms;">
+                    <div class="plan-header">
+                        <h3>API Propia</h3>
+                        <div class="plan-price">$0 <span>+ uso</span></div>
+                        <p class="plan-blurb">Conecta tu clave de OpenAI o Anthropic.</p>
+                    </div>
+                    <ul class="plan-features">
+                        <li>Sin cuota mensual de iMeeting</li>
+                        <li>Modelos premium a tu costo</li>
+                        <li>GPT-4o, Claude, Gemini y más</li>
+                        <li>Velocidad máxima</li>
+                        <li>Perfecto para desarrolladores</li>
+                    </ul>
+                    <a href="https://github.com/hikaribrandan3-code/imeeting/releases/latest" class="plan-btn plan-btn-outline" target="_blank" rel="noopener">Empezar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FINAL CTA ===== -->
+    <section class="final-cta-section">
+        <div class="container">
+            <h2 class="final-cta-title reveal">Nunca pierdas<br>otra reunión.</h2>
+            <p class="final-cta-sub reveal">Descárgalo ahora. Es gratis. Sin tarjeta de crédito.</p>
+            <a href="https://github.com/hikaribrandan3-code/imeeting/releases/latest" class="btn-primary btn-large reveal" target="_blank" rel="noopener">
+                Descargar iMeeting para Mac
+            </a>
+            <p class="final-note reveal">macOS 13 Ventura o superior &bull; Windows próximamente</p>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span class="footer-logo">iMeeting</span>
+            <span class="footer-copy">&copy; 2026 iMeeting. Hecho para Sudamérica.</span>
+            <div class="footer-links">
+                <a href="#">Privacidad</a>
+                <a href="#">Soporte</a>
+                <a href="https://github.com/hikaribrandan3-code/imeeting" target="_blank" rel="noopener">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom AI Cursor -->
+    <div id="ai-cursor" class="custom-cursor">
+        <svg class="cursor-svg" width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z" fill="#4285f4" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        <div class="cursor-bubble" id="cursor-bubble">Listo</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
